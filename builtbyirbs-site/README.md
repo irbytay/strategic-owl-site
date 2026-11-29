@@ -43,3 +43,8 @@ To deploy after these checks, set Cloudflare secrets using Wrangler's interactiv
 ## Why a small Worker remains
 
 Static files can show the portfolio, but they cannot safely hold the Supabase secret or verify private dashboard tokens. Referral visits and App Store taps also need a server-side endpoint to record events and redirect with the correct campaign token. Keeping those routes in a small Worker preserves the existing tracking and owner dashboard while making the public site easier to edit in GitHub.
+
+
+## Cloudflare Git deployment
+
+For the strategic-owl-site repository, set the Worker Builds Root directory to `builtbyirbs-site`. The Worker name in `wrangler.jsonc` must match the Cloudflare Worker. A commit to `main` starts a new build after Git is connected.
